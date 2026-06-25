@@ -1,0 +1,21 @@
+struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
+    struct ListNode* fast = head;
+    struct ListNode* slow = head;
+    while (n > 0) {
+        fast = fast->next;
+        n--;
+    }
+    if (fast == NULL) {
+        fast = head->next;
+        free(head);
+        return fast;
+    }
+    while (fast->next != NULL) {
+        fast = fast->next;
+        slow = slow->next;
+    }
+    fast = slow->next;
+    slow->next = slow->next->next;
+    free(fast);
+    return head;
+}
